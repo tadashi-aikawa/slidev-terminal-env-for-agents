@@ -19,11 +19,15 @@ routerMode: hash
 favicon: https://publish-01.obsidian.md/access/35d05cd1bf5cc500e11cc8ba57daaf88/favicon-64.png
 ---
 
+<div class="inline-block bg-white/80 rounded-2xl px-8 py-6 backdrop-blur-sm">
+
 # 複数エージェントを扱うためのターミナル環境
 
 <span class="text-dimmed">
 2026/07/17   Tadashi Aikawa
 </span>
+
+</div>
 
 ---
 title: Agenda
@@ -101,7 +105,7 @@ layout: fact
 ---
 layout: image-right
 image: /attachments/ghostty.png
-background-size: contain
+backgroundSize: contain
 ---
 
 # オススメのターミナル: Ghostty
@@ -109,8 +113,7 @@ background-size: contain
 <https://ghostty.org/>
 
 - **圧倒的な安定感とパフォーマンス**
-- シンプルで堅牢。設定も1ファイルでミニマム
-- 乗り換えは簡単。インストールして設定を数行書くだけ
+- シンプルで堅牢。設定1ファイルで乗り換えも簡単
 - Terraformなどで有名な Mitchell Hashimoto 氏作
 - 後で紹介する herdr と **相性抜群** 🤝
 
@@ -124,7 +127,7 @@ font-size = 16
 ---
 layout: image-right
 image: /attachments/mise-hub.png
-background-size: contain
+backgroundSize: contain
 ---
 
 # オススメのパッケージ管理ツール: mise
@@ -207,17 +210,17 @@ activeChapter: 3
 ---
 layout: image-right
 image: /attachments/herdr-overview.png
-background-size: contain
-ratio: 55%
+backgroundSize: contain
+ratio: 42%
 ---
 
 # オススメ: herdr
 
 <https://herdr.dev/>
 
-- **ミニマム設定** で Claude Code / Codex CLI / GitHub Copilot CLI に対応
-- ほぼすべての操作が **マウスでできる**(キーマップ設定も可能)
-- 描画が安定。**kittyプロトコルで画像も描画可能**(Zellijでは諦めていた画像表示ができる)
+- **ミニマム設定** で主要エージェントCLIに対応(Claude Code / Codex / Copilot)
+- ほぼすべての操作が **マウスでできる**
+- 描画が安定。**kittyプロトコルで画像も描画可能**(Zellijでは諦めていた)
 
 ```console
 mise use -g herdr
@@ -228,18 +231,18 @@ mise use -g herdr
 ---
 layout: image-left
 image: /attachments/herdr-hierarchy.png
-background-size: contain
+backgroundSize: contain
 ---
 
 # herdrの構成: 3つの階層
 
-- **ワークスペース**: プロジェクト単位。サイドバーで一覧・色分け
+- **ワークスペース**: プロジェクト単位。サイドバーで色分け
 - **タブ**: 作業単位。エージェント用・シェル用など
-- **ペイン**: タブ内の分割。エージェントの隣にdiffやエディタを並べる
+- **ペイン**: タブ内の分割。隣にdiffやエディタ
 
 <conclusion>
 
-サイドバーを見れば稼働中/応答待ちが一目瞭然
+サイドバーで稼働中/応答待ちが一目瞭然
 
 </conclusion>
 
