@@ -176,9 +176,9 @@ activeChapter: 3
 
 <https://herdr.dev/>
 
-- **ミニマム設定** で Claude Code / Codex CLI / GitHub Copilot が使える
+- **ミニマム設定** で Claude Code / Codex CLI / GitHub Copilot CLI が使える
 - ほぼすべての操作を **マウスでできる**(キーマップ設定も可能)
-- 描画が安定。**kittyプロトコルで画像も描画可能**(対Zellij)
+- 描画が安定。**kittyプロトコルで画像も描画可能**(Zellijから移行する決め手)
 - **ワークスペース > タブ > ペイン** の構成 + エージェントごとの状況把握が神
 
 ```console
@@ -211,9 +211,10 @@ mise use -g herdr
 workspaces:
   - name: my-project
     tabs:
-      - name: agent
-        command: claude
-      - name: shell
+      - label: agent
+        panes:
+          - command: claude
+      - label: shell
 ```
 
 Zellijのレイアウト機能に相当するものが herdr でも使える 💪
@@ -283,8 +284,8 @@ activeChapter: 4
 - **こちらがオススメ**(理由は当日お話しします)
 
 ```console
-difit          # HEADの差分をブラウザで開く
-difit working  # 未コミットの変更を確認
+difit          # 最新コミットのdiffをブラウザで開く
+difit .        # 未コミットの変更をすべて確認
 ```
 
 ---
