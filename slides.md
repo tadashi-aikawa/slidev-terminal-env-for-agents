@@ -4,6 +4,7 @@ colorSchema: light
 canvasWidth: 1280
 themeConfig:
   primary: "#3db680"
+background: /attachments/cover.png
 # chapter-divider レイアウトが表示する章立て
 chapters:
   - はじめに
@@ -60,9 +61,11 @@ AIエージェントCLIを快適に扱うためのターミナル環境を紹介
 - IDE統合よりも軽く、組み合わせの自由度が高い
 - ターミナル力は特定ツールに依存しない **持ち運べるスキル**
 
-<space />
+<bubble direction="left" image="./attachments/etokichi-shy.webp" image-height="120" name="エトキチ">
 
-⚠️ 本日の内容は基本 **macOS向け** です。Windowsではサポートしていない話があります 🙏
+本日の内容は基本 **macOS向け** です。Windowsの方はごめんなさい 🙏
+
+</bubble>
 
 ---
 
@@ -73,7 +76,7 @@ AIエージェントCLIを快適に扱うためのターミナル環境を紹介
 | ターミナル | **Ghostty** | 初級者〜 |
 | パッケージ管理 | **mise** | 初級者〜 |
 | シェルプロンプト | **Starship** | 初級者〜 |
-| エージェントマルチプレクサ | **herdr** `メイン` | 中〜上級者 |
+| エージェントマルチプレクサ | **herdr** 🌟 `メイン` | 中〜上級者 |
 | diff確認 | **difit** / **hunk** | 中〜上級者 |
 | エディタ | **Neovim** | 上級者 |
 
@@ -93,6 +96,12 @@ layout: fact
 
 まずはこの3つを整えるだけで体験が大きく変わる。
 
+<img src="./public/attachments/tatsuwo-face.jpg" class="h-32 w-32 rounded-full object-cover mx-auto mt-4" />
+
+---
+layout: image-right
+image: /attachments/ghostty.png
+background-size: contain
 ---
 
 # オススメのターミナル: Ghostty
@@ -100,18 +109,22 @@ layout: fact
 <https://ghostty.org/>
 
 - **圧倒的な安定感とパフォーマンス**
-- シンプルで堅牢。設定ファイルも1ファイルでミニマム
+- シンプルで堅牢。設定も1ファイルでミニマム
+- 乗り換えは簡単。インストールして設定を数行書くだけ
 - Terraformなどで有名な Mitchell Hashimoto 氏作
-- 後で紹介する **herdr との組み合わせは相性神** 🤝
+- 後で紹介する herdr と **相性抜群** 🤝
 
 ```properties [~/.config/ghostty/config]
 theme = catppuccin-mocha
-font-family = "UDEV Gothic 35NFLG"
 font-size = 16
 ```
 
-<!-- FIXME: Ghosttyのスクリーンショットがあるとより良い -->
+<!-- FIXME: /attachments/ghostty.png にGhosttyの実スクリーンショットを配置(タダシ撮影待ち) -->
 
+---
+layout: image-right
+image: /attachments/mise-hub.png
+background-size: contain
 ---
 
 # オススメのパッケージ管理ツール: mise
@@ -120,13 +133,13 @@ font-size = 16
 
 ターミナルではCLIを直接使うことになるので、これが大事。
 
-- エージェント時代はCLIツールが **どんどん増える** → 一元管理したい
-- ランタイム(Node.js / Go / Python...)もCLIツールもこれ1つ
-- `mise.toml` で **プロジェクトのツール統一** にも使える
+- エージェント時代はCLIツールが **どんどん増える**
+- ランタイムもCLIツールもこれ1つで一元管理
+- `mise.toml` で **プロジェクトのツール統一** にも
 
 ```console
-mise use -g herdr        # グローバルにインストール
-mise use node@22         # このプロジェクトだけNode.js 22
+mise use -g herdr   # グローバルに追加
+mise use node@22    # このプロジェクトだけNode.js 22
 ```
 
 <conclusion>
@@ -141,7 +154,7 @@ brew と mise があればほぼ平気
 
 <https://starship.rs/>
 
-- プロンプトに Gitブランチ / 言語バージョン / 実行結果 などを表示
+- プロンプトに Gitブランチ / 言語バージョン / 直前コマンドの成否 などを表示
 - **今どういう状況か** が一目で分かるようになる
 - Rust製で高速。設定は `starship.toml` 1ファイル
 
@@ -150,7 +163,9 @@ brew install starship
 echo 'eval "$(starship init zsh)"' >> ~/.zshrc
 ```
 
-<!-- FIXME: Starship適用後のプロンプトのスクリーンショット -->
+<!-- FIXME: ここにStarship適用後のプロンプトの横長スクリーンショットを全幅で配置(タダシ撮影待ち)
+<img src="./public/attachments/starship.png" class="rounded shadow" />
+-->
 
 ---
 title: Chapter3
@@ -162,50 +177,82 @@ activeChapter: 3
 
 # エージェントマルチプレクサとは?
 
-複数のAIエージェントの状態・管理を単一のターミナルで行うマルチプレクサ。
+複数のAIエージェントの状態把握と管理を、単一のターミナルで行うためのツール。
 
 - ターミナルマルチプレクサ(tmux / Zellij)の **AIエージェント強化版**
 - 複数エージェントを並行で走らせると、こんな悩みが...
-  - どのペインのエージェントが **応答待ち** なのか分からない
-  - プロジェクトごとの画面構成を毎回手で作るのが面倒
-  - エージェントの完了に気づけない
+
+<div v-click>
+
+- どのペインのエージェントが **応答待ち** なのか分からない
+
+</div>
+<div v-click>
+
+- プロジェクトごとの画面構成を毎回手で作るのが面倒
+
+</div>
+<div v-click>
+
+- エージェントの完了に気づけない
+
+</div>
+
+<bubble v-click direction="left" image="./attachments/etokichi-crying.webp" image-height="120" name="エトキチ">
+
+3体も並行で動かしたら、もう誰が何してるか分からないよ〜
+
+</bubble>
 
 ---
+layout: image-right
+image: /attachments/herdr-overview.png
+background-size: contain
+ratio: 55%
+---
 
-# オススメのエージェントマルチプレクサ: herdr
+# オススメ: herdr
 
 <https://herdr.dev/>
 
-- **ミニマム設定** で Claude Code / Codex CLI / GitHub Copilot CLI が使える
-- ほぼすべての操作を **マウスでできる**(キーマップ設定も可能)
-- 描画が安定。**kittyプロトコルで画像も描画可能**(Zellijから移行する決め手)
-- **ワークスペース > タブ > ペイン** の構成 + エージェントごとの状況把握が神
+- **ミニマム設定** で Claude Code / Codex CLI / GitHub Copilot CLI に対応
+- ほぼすべての操作が **マウスでできる**(キーマップ設定も可能)
+- 描画が安定。**kittyプロトコルで画像も描画可能**(Zellijでは諦めていた画像表示ができる)
 
 ```console
 mise use -g herdr
 ```
 
-<!-- FIXME: herdrの全体スクリーンショット(サイドバー+エージェント稼働状況が写っているもの) -->
+<!-- FIXME: /attachments/herdr-overview.png にherdrの全体スクリーンショットを配置(サイドバー+エージェント稼働状況が写っているもの。タダシ撮影待ち) -->
 
 ---
+layout: image-left
+image: /attachments/herdr-hierarchy.png
+background-size: contain
+---
 
-# herdrの構成: ワークスペース > タブ > ペイン
+# herdrの構成: 3つの階層
 
-- **ワークスペース**: プロジェクト単位。サイドバーで一覧・色分けできる
+- **ワークスペース**: プロジェクト単位。サイドバーで一覧・色分け
 - **タブ**: 作業単位。エージェント用・シェル用など
-- **ペイン**: タブ内の分割。エージェントの隣にプレビューやdiffを並べる
+- **ペイン**: タブ内の分割。エージェントの隣にdiffやエディタを並べる
 
-サイドバーを見れば **どのエージェントが稼働中/応答待ちか** が一目瞭然。
+<conclusion>
 
-<!-- FIXME: サイドバーのステータス表示が分かるスクリーンショット -->
+サイドバーを見れば稼働中/応答待ちが一目瞭然
 
+</conclusion>
+
+---
+layout: two-cols-header-ratio
+columns: "4:6"
 ---
 
 # herdr-spreader でワークスペースを瞬時に作成
 
 <https://github.com/yuk1ty/herdr-spreader>
 
-ワークスペース・タブ・ペイン・コマンドを **YAMLで定義して一発展開**。
+::left::
 
 ```yaml [layout.yaml]
 workspaces:
@@ -217,7 +264,11 @@ workspaces:
       - label: shell
 ```
 
-Zellijのレイアウト機能に相当するものが herdr でも使える 💪
+::right::
+
+<img src="./public/attachments/herdr-hierarchy.png" class="h-80 mx-auto" />
+
+YAMLで定義して **一発展開**。Zellijのレイアウト機能に相当 💪
 
 ---
 layout: two-cols-header
@@ -231,16 +282,25 @@ layout: two-cols-header
 
 - AIエージェントと共存する世界観を開いてくれた 🙏
 - ただし...
-  - 導入のハードルが高い
-  - **機能過多** で把握しきれない
+  - cmux自体が **ターミナル** なので、Ghosttyと併用できない
+  - 多機能ゆえに、自分には **やや冗長** に感じた
 
 ::right::
+
+<div v-click>
 
 ## herdr
 
 - ミニマム設定ですぐ使える
 - **シンプルさを壊さずに** 必要な分だけカスタマイズできる
-- 1週間並行利用して乗り換えを決意
+
+</div>
+
+<conclusion>
+
+1週間ほど使ってみて乗り換えを決意
+
+</conclusion>
 
 ---
 
@@ -248,7 +308,8 @@ layout: two-cols-header
 
 - 描画が安定しており、ちらつき・ゴースト化に悩まされない
 - kittyプロトコル対応同士で **ターミナル内に画像が表示できる**
-- どちらもシンプル志向。設定の二重管理にならない
+  - herdr側は `[experimental]` の `kitty_graphics = true` を設定
+- どちらもシンプル志向で、設定ファイルはそれぞれ1つだけ
 
 <conclusion>
 
@@ -288,6 +349,8 @@ difit          # 最新コミットのdiffをブラウザで開く
 difit .        # 未コミットの変更をすべて確認
 ```
 
+<!-- FIXME: difitがオススメの理由をタダシが発表者ノートに補記(スライド単体で共有された場合に情報が欠落するため) -->
+
 ---
 
 # hunk: ターミナル内で完結するdiff viewer TUI
@@ -296,7 +359,7 @@ difit .        # 未コミットの変更をすべて確認
 
 - エージェントと協働可能な **diff viewer TUI**
 - ターミナルから出ずにdiffを確認したい人に有益
-- LazyGitのdiff pagerとしても使える
+- LazyGitのdiff pagerにも設定できる(ただしファイル切替のラグが気になり私はdeltaに戻しました)
 
 ```console
 mise use -g npm:hunkdiff
@@ -328,11 +391,14 @@ activeChapter: 5
 
 # まとめ
 
+<v-clicks>
+
 - エージェントCLI時代、**ターミナル環境への投資** はツールが変わっても腐らない
 - 初級編: **Ghostty**(器)+ **mise**(CLI管理)+ **Starship**(状況把握)
 - 中〜上級編: **herdr** で複数エージェントを混乱せずに管理
-  - **herdr-spreader** でワークスペースを瞬時に展開
 - お供ツール: **difit**(diffレビュー)/ **hunk**(TUI)/ **Neovim**
+
+</v-clicks>
 
 <conclusion>
 
@@ -345,6 +411,8 @@ layout: fact
 ---
 
 # おわり
+
+<img src="./public/attachments/etokichi-thumbsup.webp" class="h-60 mx-auto" />
 
 ご清聴ありがとうございました 🙌
 
