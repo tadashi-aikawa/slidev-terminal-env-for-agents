@@ -66,8 +66,12 @@ const preset = presets[props.type];
 </template>
 
 <style scoped>
-.callout {
+/* デフォルトmarginは:whereで詳細度を0にし、mt-16等のユーティリティで上書き可能にする */
+:where(.callout) {
   margin: 0.8em 0;
+}
+
+.callout {
   padding: 0.5em 0.8em 0.55em;
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--callout-color) 35%, transparent);
