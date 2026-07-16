@@ -4,30 +4,28 @@ colorSchema: light
 canvasWidth: 1280
 themeConfig:
   primary: "#3db680"
-background: /attachments/cover.png
 # chapter-divider レイアウトが表示する章立て
 chapters:
   - はじめに
   - "初級編: ターミナル3種の神器"
   - "中〜上級編: エージェントマルチプレクサ"
-  - エージェントCLIのお供ツール
+  - エージェントCLIの相棒
   - まとめ
 comark: true
 layout: cover
+# デフォルトのクリックアニメーション
+clickAnimation: fade-in
 # /index.html が必須の環境では /index.html#3 のような形式を許容させる
 routerMode: hash
+class: simple-cover
 favicon: https://publish-01.obsidian.md/access/35d05cd1bf5cc500e11cc8ba57daaf88/favicon-64.png
 ---
 
-<div class="inline-block bg-white/80 rounded-2xl px-8 py-6 backdrop-blur-sm">
-
-# 複数エージェントを扱うためのターミナル環境
+# 複数エージェントを扱うための<br>ターミナル環境
 
 <span class="text-dimmed">
 2026/07/17   Tadashi Aikawa
 </span>
-
-</div>
 
 ---
 title: Agenda
@@ -42,47 +40,45 @@ activeChapter: 1
 
 ---
 
-# この講演について
+# なぜターミナル？
 
-7月から Claude Code の利用が始まりました 🎉
+- **コーディングエージェント** はCLIがメインだから
+- 高速・シンプルであり、カスタマイズ性も高いから
+- AIなしの作業でも **ほぼすべてのこと** に使えるから
 
-- 今後も世間の状況に応じてAgentツールを使い分けていく可能性がある
-- どのツールになっても腐らない **ターミナル環境** に投資しよう
+<Callout type="warning" title="注意" class="mt-16">
+本スライドの内容は  で動作確認した内容になります。
 
-<conclusion>
-
-AIエージェントCLIを快適に扱うためのターミナル環境を紹介します
-
-</conclusion>
-
----
-
-# なぜターミナルなのか?
-
-エージェントCLIの主戦場はターミナル。
-
-- Claude Code / Codex CLI / GitHub Copilot CLI... 主要エージェントは **CLI**
-- IDE統合よりも軽く、組み合わせの自由度が高い
-- ターミナル力は特定ツールに依存しない **持ち運べるスキル**
-
-<bubble direction="left" image="./attachments/etokichi-shy.webp" image-height="120" name="エトキチ">
-
-本日の内容は基本 **macOS向け** です。Windowsの方はごめんなさい 🙏
-
-</bubble>
+Windowsの場合は動作しない/サポートされていない場合があります。
+</Callout>
 
 ---
 
-# 今日紹介するもの
+# 私のターミナル歴
 
-| カテゴリ | ツール | 対象 |
-| --- | --- | --- |
-| ターミナル | **Ghostty** | 初級者〜 |
-| パッケージ管理 | **mise** | 初級者〜 |
-| シェルプロンプト | **Starship** | 初級者〜 |
-| エージェントマルチプレクサ | **herdr** 🌟 `メイン` | 中〜上級者 |
-| diff確認 | **difit** / **hunk** | 中〜上級者 |
-| エディタ | **Neovim** | 上級者 |
+| 年             | OS             | ターミナル       | マルチプレクサ |
+| -------------- | -------------- | ---------------- | -------------- |
+| 201? ~ 2017    | Windows        | Poderosa         | -              |
+| 2017 ~ 2020    | Windows        | cmder            | -              |
+| 2018 ~ 2020    | Ubuntu         | WSL Terminal     | tmux           |
+| 2020 ~ 2024    | Windows/Ubuntu | Windows Terminal | -              |
+| 2025 ~ 2026    | macOS          | Ghostty          | -              |
+| 2026 ~ 2026/06 | macOS          | cmux             | Zellij         |
+| 2026/06 ~      | macOS          | Ghostty          | herdr/Zellij   |
+
+---
+
+# 私のターミナル歴
+
+| 年             | OS             | ターミナル       | マルチプレクサ |
+| -------------- | -------------- | ---------------- | -------------- |
+| 201? ~ 2017    | Windows        | Poderosa         | -              |
+| 2017 ~ 2020    | Windows        | cmder            | -              |
+| 2018 ~ 2020    | Ubuntu         | WSL Terminal     | tmux           |
+| 2020 ~ 2024    | Windows/Ubuntu | Windows Terminal | -              |
+| 2025 ~ 2026    | macOS          | Ghostty          | -              |
+| 2026 ~ 2026/06 | macOS          | cmux             | Zellij         |
+| 2026/06 ~      | macOS          | _Ghostty_        | _herdr_/Zellij |
 
 ---
 title: Chapter2
@@ -91,84 +87,159 @@ activeChapter: 2
 ---
 
 ---
+layout: center
+---
+
+<img src="./public/attachments/init-terminal.webp" class="border-4" />
+
+---
+layout: image
+image: /attachments/are-you-ok.webp
+---
+
+<div v-click class="slide-conclusion-overlay"></div>
+
+<div v-after v-drag="[554,47,688,92]" class="text-white text-[175%] font-bold relative z-101">そんな装備で大丈夫か？</div>
+
+---
 layout: fact
 ---
 
 # ターミナル3種の神器
 
-**ターミナル本体** ・ **パッケージ管理** ・ **シェルプロンプト**
+**⚔️ターミナル本体** ・ **🛡️パッケージ管理** ・ **👓シェルプロンプト**
 
-まずはこの3つを整えるだけで体験が大きく変わる。
-
-<img src="./public/attachments/tatsuwo-face.jpg" class="h-32 w-32 rounded-full object-cover mx-auto mt-4" />
+ターミナルが _苦手な人ほど_ 装備を整えましょう！
 
 ---
-layout: image-right
-image: /attachments/ghostty.png
-backgroundSize: contain
+layout: fact
 ---
 
-# オススメのターミナル: Ghostty
+# 『Ghostty』
 
-<https://ghostty.org/>
+**圧倒的な安定感とパフォーマンス**
 
-- **圧倒的な安定感とパフォーマンス**
-- シンプルで堅牢。設定1ファイルで乗り換えも簡単
-- Terraformなどで有名な Mitchell Hashimoto 氏作
-- 後で紹介する herdr と **相性抜群** 🤝
+<refer>
 
-```properties [~/.config/ghostty/config]
-theme = catppuccin-mocha
-font-size = 16
+[Ghostty](https://ghostty.org/)
+
+</refer>
+
+---
+layout: iframe-refer
+url: https://ghostty.org/
+refer-text: Ghostty
+scale: 1 # default
+---
+
+---
+layout: fact
+---
+
+# 『mise』
+
+**グローバル・プロジェクトのパッケージをラクラク管理**
+
+<refer>
+
+[Home | mise-en-place](https://mise.en.dev/)
+
+</refer>
+
+---
+layout: iframe-refer
+url: https://mise.en.dev/
+refer-text: "Home | mise-en-place"
+scale: 1 # default
+---
+
+---
+
+# グローバルのツール管理
+
+```bash
+# Node.js の v24.a.b を使う. なければインストール
+mise use -g node@24
+# Python の v3.13.a を使う. なければインストール
+mise use -g python@3.13
+
+# TypeScript を使う. なければインストール (npm連携)
+mise use -g npm:typescript
+
+# node を最新バージョンへアップデート
+mise up node
 ```
 
-<!-- FIXME: /attachments/ghostty.png にGhosttyの実スクリーンショットを配置(タダシ撮影待ち) -->
-
----
-layout: image-right
-image: /attachments/mise-hub.png
-backgroundSize: contain
 ---
 
-# オススメのパッケージ管理ツール: mise
+# mise.toml
 
-<https://mise.jdx.dev/>
+プロジェクトに `mise.toml` を書くことで、開発/実行ツールを強制できる。
 
-ターミナルではCLIを直接使うことになるので、これが大事。
+```toml [mise.toml]
+min_version = "2026.6.13" # mise本体バージョンがこれより前だとエラー
 
-- エージェント時代はCLIツールが **どんどん増える**
-- ランタイムもCLIツールもこれ1つで一元管理
-- `mise.toml` で **プロジェクトのツール統一** にも
-
-```console
-mise use -g herdr   # グローバルに追加
-mise use node@22    # このプロジェクトだけNode.js 22
+[tools]
+node = "24"       # Node.js 24.a.b ならOK
+python = "3.13.2" # Python 3.13.2 じゃないとダメ
 ```
 
-<conclusion>
+<div v-click>
 
-brew と mise があればほぼ平気
+一度 `mise install` すれば、そのディレクトリでは常に皆が同じ環境になる。
 
-</conclusion>
+<Bubble image="./attachments/etokichi-thumbsup.webp" imageHeight="220" direction="left">
+
+miseのバージョン `2026.6.6` 以上なら  
+`mise trust` しなくてもよくなったんだよ！
+
+</Bubble>
+
+</div>
 
 ---
+layout: fact
+---
 
-# オススメのシェルプロンプト: Starship
+# 『Starship』
 
-<https://starship.rs/>
+**最小限の設定で高速/華やかなプロンプトを**
 
-- プロンプトに Gitブランチ / 言語バージョン / 直前コマンドの成否 などを表示
-- **今どういう状況か** が一目で分かるようになる
-- Rust製で高速。設定は `starship.toml` 1ファイル
+<refer>
 
-```console
-brew install starship
-echo 'eval "$(starship init zsh)"' >> ~/.zshrc
-```
+[Starship](https://starship.rs/)
 
-<!-- FIXME: ここにStarship適用後のプロンプトの横長スクリーンショットを全幅で配置(タダシ撮影待ち)
-<img src="./public/attachments/starship.png" class="rounded shadow" />
--->
+</refer>
+
+---
+layout: iframe-refer
+url: https://starship.rs/
+refer-text: "Starship"
+scale: 1 # default
+---
+
+---
+layout: fact
+---
+
+# まとめると
+
+---
+layout: fact
+transition: fade
+---
+
+# ターミナル3種の神器
+
+**⚔️ターミナル本体** ・ **🛡️パッケージ管理** ・ **👓シェルプロンプト**
+
+---
+layout: fact
+---
+
+# ターミナル3種の神器
+
+**⚔️Ghostty** ・ **🛡️mise** ・ **👓Starship**
 
 ---
 title: Chapter3
@@ -177,148 +248,101 @@ activeChapter: 3
 ---
 
 ---
-
-# エージェントマルチプレクサとは?
-
-複数のAIエージェントの状態把握と管理を、単一のターミナルで行うためのツール。
-
-- ターミナルマルチプレクサ(tmux / Zellij)の **AIエージェント強化版**
-- 複数エージェントを並行で走らせると、こんな悩みが...
-
-<div v-click>
-
-- どのペインのエージェントが **応答待ち** なのか分からない
-
-</div>
-<div v-click>
-
-- プロジェクトごとの画面構成を毎回手で作るのが面倒
-
-</div>
-<div v-click>
-
-- エージェントの完了に気づけない
-
-</div>
-
-<bubble v-click direction="left" image="./attachments/etokichi-crying.webp" image-height="120" name="エトキチ">
-
-3体も並行で動かしたら、もう誰が何してるか分からないよ〜
-
-</bubble>
-
----
-layout: image-right
-image: /attachments/herdr-overview.png
-backgroundSize: contain
-ratio: 42%
+layout: image
+image: /attachments/etokichi-panic.webp
 ---
 
-# オススメ: herdr
+<div v-click class="slide-conclusion-overlay"></div>
 
-<https://herdr.dev/>
+<div v-after v-drag="[62,118,887,48]" class="text-white text-5xl font-bold relative z-101">どのペインが『人間待ち』か分からない</div>
 
-- **ミニマム設定** で主要エージェントCLIに対応(Claude Code / Codex / Copilot)
-- ほぼすべての操作が **マウスでできる**
-- 描画が安定。**kittyプロトコルで画像も描画可能**(Zellijでは諦めていた)
+<div v-click v-drag="[171,271,936,48]" class="text-white text-5xl font-bold relative z-101">どのペインが『完了』したのか分からない</div>
 
-```console
-mise use -g herdr
+<div v-click v-drag="[220,455,1032,48]" class="text-white text-5xl font-bold relative z-101">何体エージェントが動いているのか分からない</div>
+
+---
+layout: fact
+---
+
+# エージェントマルチプレクサ
+
+『複数のAIエージェント管理』をターミナルで行うためのツール
+
+👉 _ターミナルを選ばず利用できる_
+
+---
+layout: fact
+---
+
+# herdr
+
+エージェントマルチプレクサの代表格
+
+---
+layout: image
+image: /attachments/ghostty.webp
+---
+
+---
+layout: image
+image: /attachments/herdr-ex1.webp
+---
+
+<Spotlight v-drag="[4,27,167,346]" v-click=[1,2] class="w-128 h-64" />
+<Spotlight v-drag="[169,21,1097,697]" v-click=[2,3] class="w-128 h-64" />
+<Spotlight v-drag="[175,51,1092,659]" v-click=[3,4] class="w-128 h-64" />
+<Spotlight v-drag="[175,51,1091,413]" v-click=[4,5] class="w-128 h-64" />
+<Spotlight v-drag="[175,478,1091,277]" v-click=[5,6] class="w-128 h-64" />
+
+<Spotlight v-drag="[-15,373,188,347]" v-click=[6,7] class="w-128 h-64" />
+<Spotlight v-drag="[4,27,169,528]" v-click=[7,8] class="w-128 h-64" />
+
+---
+
+# herdrの良いところ
+
+<v-clicks>
+
+- _builtinで_ Claude Code / Codex CLI / GitHub Copilot に対応
+- ワークスペースとエージェント、**どちらの視点からでも** 操作・確認できる
+- ほぼすべての操作が **マウスでもできる**
+- 描画が安定しており、**kittyプロトコルの画像表示にも対応**
+- macOS、Linux、Windows(ベータ) すべてサポート
+- UIがシンプルでクール
+- _無駄に機能を追加せず、本質に集中する開発ポリシー_
+
+</v-clicks>
+
+---
+layout: fact
+---
+
+# DEMO
+
+---
+
+# 設定
+
+```toml [~/.config/herdr/config.toml] {1-|1-3|5-10|11-13|14-16|17-18}{maxHeight:'90%', lines: true}
+[ui]
+prompt_new_tab_name = false
+show_agent_labels_on_pane_borders = true
+
+[ui.sidebar.agents]
+row_gap = 1
+
+[ui.sidebar.spaces]
+row_gap = 1
+
+[ui.toast]
+delivery = "terminal"
+
+[experimental]
+kitty_graphics = true
+
+[keys]
+prefix = "ctrl+shift+/"
 ```
-
-<!-- FIXME: /attachments/herdr-overview.png にherdrの全体スクリーンショットを配置(サイドバー+エージェント稼働状況が写っているもの。タダシ撮影待ち) -->
-
----
-layout: image-left
-image: /attachments/herdr-hierarchy.png
-backgroundSize: contain
----
-
-# herdrの構成: 3つの階層
-
-- **ワークスペース**: プロジェクト単位。サイドバーで色分け
-- **タブ**: 作業単位。エージェント用・シェル用など
-- **ペイン**: タブ内の分割。隣にdiffやエディタ
-
-<conclusion>
-
-サイドバーで稼働中/応答待ちが一目瞭然
-
-</conclusion>
-
----
-layout: two-cols-header-ratio
-columns: "4:6"
----
-
-# herdr-spreader でワークスペースを瞬時に作成
-
-<https://github.com/yuk1ty/herdr-spreader>
-
-::left::
-
-```yaml [layout.yaml]
-workspaces:
-  - name: my-project
-    tabs:
-      - label: agent
-        panes:
-          - command: claude
-      - label: shell
-```
-
-::right::
-
-<img src="./public/attachments/herdr-hierarchy.png" class="h-80 mx-auto" />
-
-YAMLで定義して **一発展開**。Zellijのレイアウト機能に相当 💪
-
----
-layout: two-cols-header
----
-
-# なぜ cmux から移行したのか
-
-::left::
-
-## cmux
-
-- AIエージェントと共存する世界観を開いてくれた 🙏
-- ただし...
-  - cmux自体が **ターミナル** なので、Ghosttyと併用できない
-  - 多機能ゆえに、自分には **やや冗長** に感じた
-
-::right::
-
-<div v-click>
-
-## herdr
-
-- ミニマム設定ですぐ使える
-- **シンプルさを壊さずに** 必要な分だけカスタマイズできる
-
-</div>
-
-<conclusion>
-
-1週間ほど使ってみて乗り換えを決意
-
-</conclusion>
-
----
-
-# herdr + Ghostty の相性が神な理由
-
-- 描画が安定しており、ちらつき・ゴースト化に悩まされない
-- kittyプロトコル対応同士で **ターミナル内に画像が表示できる**
-  - herdr側は `[experimental]` の `kitty_graphics = true` を設定
-- どちらもシンプル志向で、設定ファイルはそれぞれ1つだけ
-
-<conclusion>
-
-Ghostty(器)+ herdr(エージェント管理)が現時点の最適解
-
-</conclusion>
 
 ---
 title: Chapter4
@@ -327,62 +351,53 @@ activeChapter: 4
 ---
 
 ---
+layout: fact
+---
 
-# エージェントの成果はdiffで確認する
+# Q: エージェント時代に最も大切なものは？
 
-エージェントに書かせたコードを **人間がどうレビューするか** が生産性の鍵。
+①Neovim　
+②diff　
+③トークン　
+④リセット予知能力
 
-- エージェントCLI内蔵のdiff表示は一覧性がイマイチ
-- 専用ツールを添えるだけでレビュー体験が激変する
+---
+layout: fact
+---
 
-紹介するのは2つ: **difit** と **hunk**
+# Q: エージェント時代に最も大切なものは？
+
+~~①Neovim~~　
+*②diff*　
+~~③トークン~~　
+~~④リセット予知能力~~
 
 ---
 
-# difit: ブラウザでdiffを確認・コメント
+# なぜdiffが大切なのか？
 
-<https://github.com/yoshiko-pg/difit>
+<v-clicks>
 
-- ローカルGitの差分を **ブラウザの見やすいビューアー** で確認できる
-- GitHubのPRレビュー感覚で **行コメント** も書ける
-- **こちらがオススメ**(理由は当日お話しします)
+- エージェントの成果は **diff(差分)** という形で確認する
+- つまり、**『diffの確認に対する速度・正確さ』** が生産性を左右する
+- 一方、エージェントCLI内蔵のdiff表示はあまり見やすくない
+- そんな貴方に **difit** と **hunk**
 
-```console
-difit          # 最新コミットのdiffをブラウザで開く
-difit .        # 未コミットの変更をすべて確認
-```
-
-<!-- FIXME: difitがオススメの理由をタダシが発表者ノートに補記(スライド単体で共有された場合に情報が欠落するため) -->
+</v-clicks>
 
 ---
-
-# hunk: ターミナル内で完結するdiff viewer TUI
-
-<https://github.com/modem-dev/hunk>
-
-- エージェントと協働可能な **diff viewer TUI**
-- ターミナルから出ずにdiffを確認したい人に有益
-- LazyGitのdiff pagerにも設定できる(ただしファイル切替のラグが気になり私はdeltaに戻しました)
-
-```console
-mise use -g npm:hunkdiff
-```
-
+layout: iframe-refer
+url: https://yoshiko-pg.github.io/difit/
+refer-text: difit - Local code review tool
+scale: 1 # default
 ---
 
-# エディタ: Neovim
-
-語ると長くなるのでサクっと 🙏
-
-- エージェントの成果物を **その場ですぐ開いて直せる** エディタがあると強い
-- herdrのペインでエージェントの隣にNeovimを置くスタイル
-- プラン確認・ログ閲覧・ちょい修正、全部ターミナル内で完結
-
-<conclusion>
-
-エディタは何でもいい。ターミナル内で完結することが大事
-
-</conclusion>
+---
+layout: iframe-refer
+url: https://www.hunk.dev/
+refer-text: hunk — review-first terminal diff viewer
+scale: 1 # default
+---
 
 ---
 title: Chapter5
@@ -391,23 +406,18 @@ activeChapter: 5
 ---
 
 ---
+layout: image
+image: /attachments/are-you-ok.webp
+---
 
-# まとめ
+<div v-click class="slide-conclusion-overlay"></div>
 
-<v-clicks>
+<div v-after v-drag="[554,47,688,92]" class="text-white text-[175%] font-bold relative z-101">そんな装備で大丈夫か？</div>
 
-- エージェントCLI時代、**ターミナル環境への投資** はツールが変わっても腐らない
-- 初級編: **Ghostty**(器)+ **mise**(CLI管理)+ **Starship**(状況把握)
-- 中〜上級編: **herdr** で複数エージェントを混乱せずに管理
-- お供ツール: **difit**(diffレビュー)/ **hunk**(TUI)/ **Neovim**
-
-</v-clicks>
-
-<conclusion>
-
-まずは Ghostty + mise から始めてみてね
-
-</conclusion>
+<div v-click v-drag="[102,457,1210,184]" class="text-white text-[175%] font-bold relative z-101">
+  <div>Ghostty, mise, Starship</div>
+  <div>herdr, difitで頼む</div>
+</div>
 
 ---
 layout: fact
@@ -418,5 +428,3 @@ layout: fact
 <img src="./public/attachments/etokichi-thumbsup.webp" class="h-60 mx-auto" />
 
 ご清聴ありがとうございました 🙌
-
-質問・相談はお気軽にどうぞ!

@@ -28,8 +28,7 @@ const presets: Record<
     color: "#3db680",
   },
   warning: {
-    iconPath:
-      "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16",
+    iconPath: "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16",
     title: "WARNING",
     color: "#e6a23c",
   },
@@ -76,7 +75,11 @@ const preset = presets[props.type];
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--callout-color) 35%, transparent);
   border-left: 6px solid var(--callout-color);
-  background: color-mix(in srgb, var(--callout-color) 7%, var(--color-background));
+  background: color-mix(
+    in srgb,
+    var(--callout-color) 7%,
+    var(--color-background)
+  );
 }
 
 .callout-title {
@@ -98,7 +101,7 @@ const preset = presets[props.type];
 
 .callout-body {
   margin-top: 0.15em;
-  font-size: 0.8em;
+  font-size: 0.7em;
   line-height: 1.5;
   color: var(--color-foreground);
 }
